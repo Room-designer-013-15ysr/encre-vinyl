@@ -9,13 +9,14 @@ xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=1
 cp Sources/Info.plist "$APP/Info.plist"
 cp Sources/AppIcon.png "$APP/AppIcon.png"
 chmod 755 "$APP/EncreVinyl"
+bash Sources/build-widget.sh "$APP"
 ldid -SSources/entitlements.plist "$APP/EncreVinyl"
 cat > "$ROOT/DEBIAN/control" <<'CONTROL'
 Package: com.encreroyale.vinyl
 Name: Encre Vinyl
 Version: 0.1.0
 Architecture: iphoneos-arm64
-Description: Local now-playing prototype for rootless iPadOS.
+Description: Local now-playing prototype with WidgetKit extension for rootless iPadOS.
 Maintainer: Encre Royale
 Section: Applications
 CONTROL
