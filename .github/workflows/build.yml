@@ -1,0 +1,29 @@
+name: Build Encre Vinyl
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize project paths
+        run: |
+          test -f build.sh || cp Sources/build.sh build.sh
+          test -f Sources/Info.plist || cp Info.plist Sources/Info.plist
+          test -f Sources/AppIcon.png || cp 'Sources/ AppIcon.png' Sources/AppIcon.png
+          plutil -lint Sources/Info.plist Sources/entitlements.plist
+      - name: Install build tools
+        run: brew install ldid dpkg
+      - name: Compile and package
+        run: bash build.sh
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EncreVinyl-rootless-deb
+          path: build/out/*.deb
+          if-no-files-found: error
