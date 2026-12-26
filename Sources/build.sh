@@ -5,7 +5,7 @@ ROOT="$PWD/build/staging"
 APP="$ROOT/var/jb/Applications/EncreVinyl.app"
 mkdir -p "$APP" "$ROOT/DEBIAN" build/out
 SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
-xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 -fobjc-arc -fblocks -O2 -framework UIKit -framework Foundation -framework QuartzCore -framework CoreFoundation Sources/main.m -o "$APP/EncreVinyl"
+xcrun --sdk iphoneos clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=15.0 -fobjc-arc -fblocks -O2 -framework UIKit -framework Foundation -framework QuartzCore -framework CoreFoundation -framework CoreGraphics Sources/main.m -o "$APP/EncreVinyl"
 cp Sources/Info.plist "$APP/Info.plist"
 cp Sources/AppIcon.png "$APP/AppIcon.png"
 chmod 755 "$APP/EncreVinyl"
